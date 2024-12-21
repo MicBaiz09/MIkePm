@@ -2,14 +2,14 @@ import { Accordion, Button, Stack, Title } from "@mantine/core";
 import { IconUnlink } from "@tabler/icons-react";
 import { signOut } from "next-auth/react";
 
+import { api } from "@/trpc/react";
 import { sendNotification } from "@/utils/notification";
-import { trpc } from "@/utils/trpc";
 
 export default function UnlinkOAuth2() {
-  const unlinkOAuth2 = trpc.user.unlinkOAuth2.useMutation({
+  const unlinkOAuth2 = api.user.unlinkOAuth2.useMutation({
     onSuccess(data) {
       sendNotification("unlinkOAuth2", "Success", data, "success");
-      signOut();
+      void signOut();
     },
     onError(error) {
       sendNotification("unlinkOAuth2", "Failed", error.message, "error");

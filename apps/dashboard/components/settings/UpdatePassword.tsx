@@ -3,8 +3,8 @@ import { useForm } from "@mantine/form";
 import { IconRefresh } from "@tabler/icons-react";
 import { ZodError } from "zod";
 
+import { api } from "@/trpc/react";
 import { sendNotification } from "@/utils/notification";
-import { trpc } from "@/utils/trpc";
 
 export default function UpdatePassword() {
   const passwordForm = useForm({
@@ -20,7 +20,7 @@ export default function UpdatePassword() {
     },
   });
 
-  const changePassword = trpc.user.changePassword.useMutation({
+  const changePassword = api.user.changePassword.useMutation({
     onSuccess(data) {
       sendNotification("changePassword", "Success", data, "success");
     },
@@ -28,7 +28,7 @@ export default function UpdatePassword() {
       let errorMessage = error.message;
       try {
         const zodErrors = JSON.parse(error.message) as ZodError["errors"];
-        errorMessage = zodErrors?.[0]?.message;
+        errorMessage = zodErrors?.[0]?.message || errorMessage;
         passwordForm.setFieldError(zodErrors?.[0]?.path?.[0] as string, errorMessage);
       } catch {
         passwordForm.setFieldError("oldPassword", errorMessage);

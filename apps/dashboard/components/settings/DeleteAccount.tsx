@@ -3,8 +3,8 @@ import { useForm } from "@mantine/form";
 import { IconTrash } from "@tabler/icons-react";
 import { signOut } from "next-auth/react";
 
+import { api } from "@/trpc/react";
 import { sendNotification } from "@/utils/notification";
-import { trpc } from "@/utils/trpc";
 
 export default function DeleteAccount() {
   const deleteForm = useForm({
@@ -16,10 +16,10 @@ export default function DeleteAccount() {
     },
   });
 
-  const deleteAccount = trpc.user.deleteAccount.useMutation({
+  const deleteAccount = api.user.deleteAccount.useMutation({
     onSuccess(data) {
       sendNotification("deleteAccount", "Success", data, "success");
-      signOut();
+      void signOut();
     },
     onError(error) {
       sendNotification("deleteAccount", "Failed", error.message, "error");

@@ -1,3 +1,5 @@
+"use client";
+
 import { AppShell, Stack, Tooltip, UnstyledButton, useMantineColorScheme } from "@mantine/core";
 import {
   IconGauge,
@@ -11,7 +13,7 @@ import {
 } from "@tabler/icons-react";
 import cx from "clsx";
 import Link from "next/link";
-import { useRouter } from "next/router";
+import { usePathname } from "next/navigation";
 import { Session } from "next-auth";
 import { signOut, useSession } from "next-auth/react";
 
@@ -21,7 +23,7 @@ interface NavbarBtnProps {
   icon: TablerIcon;
   label: string;
   active?: boolean;
-  onClick?(): void;
+  onClick?(this: void): void;
 }
 
 function NavbarBtn({ icon: Icon, label, active, onClick }: NavbarBtnProps) {
@@ -75,8 +77,8 @@ export function Nav() {
   const { toggleColorScheme } = useMantineColorScheme();
   const { data: session } = useSession();
   //active page
-  const router = useRouter();
-  const active = navLinks.findIndex((link) => router.pathname === link.href);
+  const pathname = usePathname();
+  const active = navLinks.findIndex((link) => pathname === link.href);
 
   const links = navLinks
     .filter((link) => (link.onlyIf ? link.onlyIf(session) : true))
@@ -97,7 +99,7 @@ export function Nav() {
               <IconMoonStars stroke={1.5} className={cx(classes.icon, classes.colorSchemeDark)} />
             </Link>
           </Tooltip>
-          <NavbarBtn icon={IconLogout} label="Logout" onClick={() => signOut()} />
+          <NavbarBtn icon={IconLogout} label="Logout" onClick={() => void signOut()} />
         </Stack>
       </AppShell.Section>
     </AppShell.Navbar>

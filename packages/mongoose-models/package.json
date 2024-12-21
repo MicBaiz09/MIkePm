@@ -2,6 +2,10 @@
   "name": "@pm2.web/mongoose-models",
   "version": "1.5.0",
   "description": "Shared Mongoose Models for pm2.web",
+  "type": "module",
+  "private": true,
+  "author": "oxdev03",
+  "license": "MIT",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
@@ -13,16 +17,14 @@
     "lint:fix": "eslint . --fix"
   },
   "dependencies": {
-    "@pm2.web/typings": "*",
     "@pm2.web/eslint-config": "*",
     "@pm2.web/typescript-config": "*",
-    "bcrypt": "^5.1.1",
-    "mongoose": "^8.7.0"
+    "@pm2.web/typings": "*",
+    "bcryptjs": "^2.4.3",
+    "mongoose": "^8.9.1"
   },
   "devDependencies": {
-    "@types/bcrypt": "^5.0.2",
-    "typescript": "^5.6.2"
-  },
-  "author": "oxdev03",
-  "license": "MIT"
+    "@types/bcryptjs": "^2.4.6",
+    "typescript": "^5.6.3"
+  }
 }

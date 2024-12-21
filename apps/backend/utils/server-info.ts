@@ -1,0 +1,19 @@
+/* eslint-disable unicorn/no-await-expression-member */
+import si from "systeminformation";
+
+import type { IServerInfo } from "../types/info.js";
+
+export default async function getServerInfo(): Promise<IServerInfo> {
+  const mem = await si.mem();
+  return {
+    name: (process.env.SERVER_NAME || (await si.osInfo())?.hostname) ?? "",
+    uuid: (await si.system())?.uuid || (await si.uuid())?.os || "",
+    stats: {
+      cpu: (await si.currentLoad())?.currentLoad ?? 0,
+      memory: mem?.used ?? 0,
+      memoryMax: mem?.total ?? 0,
+      uptime: si.time().uptime * 1000,
+    },
+    heartbeatAt: Date.now(),
+  };
+}
