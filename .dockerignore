@@ -1,0 +1,13 @@
+# Docker build context exclusions
+node_modules
+npm-debug.log
+.git
+.gitignore
+.env
+.env.local
+.env.*
+dist
+.next
+coverage
+cypress/videos
+cypress/screenshots

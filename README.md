@@ -23,6 +23,43 @@ To get started with pm2.web, follow these steps:
 2. Setup Dashboard
    - **A:** [Setup Dashboard On Premise](./apps/dashboard/README.md#on-premise)
    - **B:** [Setup Dashboard Vercel](./apps/dashboard/README.md#vercel--mongodb-atlas)
+   - **C:** [Deploy with Docker Compose](#deploy-with-docker-compose)
+
+### Deploy with Docker Compose
+
+The repository now contains production-ready Docker images and a `docker-compose.yml`
+configuration that can be consumed directly by [Coolify](https://coolify.io/). The
+compose stack provisions three services:
+
+- **mongo** – MongoDB 7 with a persisted volume scoped to the stack.
+- **backend** – the pm2 daemon that listens for MongoDB change streams and interacts
+  with PM2.
+- **dashboard** – the Next.js interface served with `next start` on port 3000.
+
+To try it locally or point Coolify at the Git repository:
+
+1. Copy the example environment file and update the secrets:
+
+   ```bash
+   cp .env.example .env
+   # Update NEXTAUTH_SECRET and NEXTAUTH_URL to match your domain
+   ```
+
+2. Start the stack:
+
+   ```bash
+   docker compose up --build -d
+   ```
+
+   The dashboard will be available on `http://localhost:3000` by default. Override
+   `DASHBOARD_PORT` in your `.env` file if you need a different port.
+
+   MongoDB is kept on the internal Docker network. If you need host access (for example
+   with Compass), temporarily add a port mapping to the `mongo` service.
+
+3. When deploying with Coolify, create a new "Docker Compose" application and point it to
+   this repository. Coolify will build the provided backend and dashboard images and
+   provision the bundled MongoDB instance automatically.
 
 ## Usage
 
